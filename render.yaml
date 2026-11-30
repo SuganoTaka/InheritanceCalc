@@ -1,0 +1,19 @@
+# Render.com Blueprint — 相続設計ガイド(静的サイト・ビルド不要)
+# デプロイ: Renderダッシュボード → New + → Blueprint → このリポジトリを接続
+services:
+  - type: web
+    name: souzoku-guide
+    runtime: static
+    staticPublishPath: ./souzoku-guide
+    buildCommand: echo "static site - no build step"
+    pullRequestPreviewsEnabled: optional
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
