@@ -6,7 +6,6 @@ services:
     runtime: static
     staticPublishPath: ./souzoku-guide
     buildCommand: echo "static site - no build step"
-    pullRequestPreviewsEnabled: optional
     headers:
       - path: /*
         name: X-Frame-Options
