@@ -4,7 +4,7 @@ services:
   - type: web
     name: souzoku-guide
     runtime: static
-    staticPublishPath: ./souzoku-guide
+    staticPublishPath: .
     buildCommand: echo "static site - no build step"
     headers:
       - path: /*
