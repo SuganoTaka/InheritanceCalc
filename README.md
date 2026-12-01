@@ -55,7 +55,10 @@ python3 -m http.server 8080
 │   └── spec.md           # 仕様書(v1.2)
 └── souzoku-guide/
     ├── index.html        # メインページ(HTML/CSS/JS 全部入り)
-    └── touki.html        # 相続登記の手順ページ
+    ├── touki.html        # 相続登記の手順ページ
+    ├── favicon.svg       # サイトアイコン(家系図モチーフ)
+    ├── favicon-64.png    # アイコン(PNG フォールバック)
+    └── apple-touch-icon.png  # iOS ホーム画面用アイコン
 ```
 
 ## Render.comへのデプロイ
