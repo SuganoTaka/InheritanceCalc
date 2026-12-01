@@ -151,6 +151,11 @@ a{color:inherit}
   border-radius:0 2px 2px 0;margin-top:22px;
 }
 .note b{color:var(--ink)}
+a.gov{color:inherit;text-decoration:none;border-bottom:1px solid var(--gold);transition:.2s}
+a.gov::after{content:"↗";font-size:.72em;margin-left:3px;color:var(--gold);vertical-align:.12em}
+a.gov:hover{color:var(--shu);border-bottom-color:var(--shu)}
+.foot-disc a.gov{color:var(--paper-on-dark);border-bottom-color:rgba(242,236,221,.4)}
+.foot-disc a.gov::after{color:var(--gold-soft)}
 
 /* ---------- timeline band ---------- */
 .tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:26px 0 6px}
@@ -160,6 +165,13 @@ a{color:inherit}
 .tl-when{font-family:var(--font-mono);font-weight:600;font-size:1.02rem;color:var(--verd);display:block;line-height:1.3}
 .tl-what{font-size:.8rem;line-height:1.75;display:block;margin-top:6px}
 .tl-what small{display:block;color:var(--ink-soft);font-size:.72rem}
+.tl-what a{color:inherit;text-decoration:none;border-bottom:1px dashed var(--shu)}
+.tl-what a:hover{color:var(--shu)}
+.tcard a{color:var(--shu);text-decoration:none;border-bottom:1px solid rgba(201,69,43,.5)}
+.tcard a:hover{border-bottom-color:var(--shu)}
+.consult .back{margin-left:auto;display:inline-flex;align-items:center;gap:12px;text-decoration:none;border:1px solid var(--verd);color:var(--verd);padding:12px 24px;border-radius:2px;font-size:.84rem;letter-spacing:.08em;transition:.25s}
+.consult .back:hover{background:var(--verd);color:var(--paper-on-dark)}
+@media (max-width:640px){.consult .back{margin-left:0}}
 .tl-item.warn .tl-when{color:var(--shu)}
 @media (max-width:860px){
   .tl{grid-template-columns:1fr;gap:0;padding-left:8px}
@@ -388,6 +400,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--gold-soft);outline-off
       <li><a href="#taisaku">03 対策</a></li>
       <li><a href="#tax">04 相続税</a></li>
       <li><a href="#action">05 行動</a></li>
+      <li><a href="touki.html">登記手順</a></li>
     </ul>
   </div>
 </nav>
@@ -494,7 +507,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--gold-soft);outline-off
         <div class="tl-item" role="listitem">
           <span class="tl-dot" aria-hidden="true"></span>
           <span class="tl-when">3年以内</span>
-          <span class="tl-what">相続登記<small>2024年から義務化・過料あり</small></span>
+          <span class="tl-what"><a href="touki.html">相続登記<small>2024年から義務化・過料あり → 手順ページへ</small></a></span>
         </div>
       </div>
       <p class="note"><b>読み方:</b>朱の点が「外すと取り返しがつかない」期限です。特に3ヶ月の相続放棄は、借金が見つかる前の調査が前提。遺産分割協議は10ヶ月の申告に間に合うよう、早めに始めます。</p>
@@ -610,6 +623,13 @@ input[type="range"]:focus-visible{outline:2px solid var(--gold-soft);outline-off
         </table>
       </div>
       <p class="note"><b>つくり方:</b>この表を一枚の「財産目録」にまとめるのが相続準備の第一歩。プラス・マイナス・非課税の3種で棚卸しし、<b>流れ</b>(相続人の確定→財産調査→遺産分割協議→協議書作成→名義変更)に沿って動く。相続は包括承継なので、負債の棚卸しを先に済ませるのが安全です。</p>
+      <div class="consult" style="margin-top:44px">
+        <p class="consult-t">不動産を相続したら、登記が最初の壁</p>
+        <p style="font-size:.84rem;color:var(--ink-soft);max-width:24em">2024年から相続登記は義務です。手順・必要書類・登録免許税の計算は専用ページで。</p>
+        <a class="back" href="touki.html">相続登記の手順へ
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -648,7 +668,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--gold-soft);outline-off
       <article class="tcard reveal">
         <span class="tcard-num">TRAP 05</span>
         <h3>先代の相続を放置していた</h3>
-        <p>祖父母名義のままの土地、固定資産税だけ払い続ける空き家。<b>2024年から相続登記は義務(3年以内・過料あり)</b>。過去の相続ほど関係者が増え、解消に大きな手間がかかります。</p>
+        <p>祖父母名義のままの土地、固定資産税だけ払い続ける空き家。<b>2024年から相続登記は義務(3年以内・過料あり)</b>。過去の相続ほど関係者が増え、解消に大きな手間がかかります。→ <a href="touki.html">相続登記の手順ページ</a></p>
       </article>
       <article class="tcard reveal">
         <span class="tcard-num">TRAP 06</span>
@@ -875,7 +895,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--gold-soft);outline-off
           </div>
         </div>
       </div>
-      <p class="note"><b>概算の前提:</b>課税遺産総額を<b>法定相続分に按分</b>し速算表を当てはめる、国税庁と同じ総額計算の型です。ただし<b>配偶者の税額軽減(1.6億円まで)・小規模宅地等の特例・生命保険の非課税枠を加味していない</b>ため、実際の納税額はこれより大幅に小さくなるのが一般的です。詳細な要否判定は国税庁「相続税の申告要否判定コーナー」か税理士へ。</p>
+      <p class="note"><b>概算の前提:</b>課税遺産総額を<b>法定相続分に按分</b>し速算表を当てはめる、国税庁と同じ総額計算の型です。法定相続人に含める養子は、<b>実子がいるとき1人・いないとき2人まで</b>。ただし<b>配偶者の税額軽減・小規模宅地等の特例・生命保険の非課税枠を加味していない</b>ため、実際の納税額はこれより大幅に小さくなるのが一般的です。詳細な要否判定は国税庁の<a class="gov" href="https://www.keisan.nta.go.jp/sozoku/yohihantei/top" target="_blank" rel="noopener">相続税の申告要否判定コーナー</a>か税理士へ。</p>
     </div>
 
     <div class="sub reveal">
@@ -929,10 +949,10 @@ input[type="range"]:focus-visible{outline:2px solid var(--gold-soft);outline-off
         <article class="xcard">
           <span class="xcard-tag">TWO-STEP DESIGN</span>
           <h3>配偶者に<span class="em">集中させすぎない</span></h3>
-          <p>配偶者軽減(1.6億円まで非課税)は強力。しかし全部集めると<b>二次相続で基礎控除が小さくなり</b>、子世代の負担が跳ね上がります。<b>一次+二次の合計</b>で最適化するのが設計です。</p>
+          <p>配偶者軽減(1億6,000万円と配偶者の法定相続分相当額のいずれか大きい額まで非課税)は強力。しかし全部集めると<b>二次相続で基礎控除が小さくなり</b>、子世代の負担が跳ね上がります。<b>一次+二次の合計</b>で最適化するのが設計です。</p>
         </article>
       </div>
-      <p class="note"><b>補足:</b>納税が困難な場合には<b>延納・物納</b>という道もあります。また、タワーマンションを利用した過度な評価圧縮は規制が進んでいるため、「節税のために住まいを変える」判断は必ず専門家と。<br><b>出典:</b>国税庁タックスアンサー(令和8年4月1日現在法令等)— No.4155 相続税の税率 / No.4161 贈与財産の加算(暦年課税) / No.4108・4114 非課税財産・死亡保険金 / No.4508 住宅取得等資金の非課税 / No.4510 教育資金の一括贈与。</p>
+      <p class="note"><b>補足:</b>納税が困難な場合には<b>延納・物納</b>という道もあります。また、タワーマンションを利用した過度な評価圧縮は規制が進んでいるため、「節税のために住まいを変える」判断は必ず専門家と。<br><b>出典(国税庁タックスアンサー/令和8年4月1日現在法令等):</b><a class="gov" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm" target="_blank" rel="noopener">No.4155 相続税の税率</a> / <a class="gov" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm" target="_blank" rel="noopener">No.4161 贈与財産の加算(暦年課税)</a> / <a class="gov" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4108.htm" target="_blank" rel="noopener">No.4108 相続税がかからない財産</a> / <a class="gov" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4114.htm" target="_blank" rel="noopener">No.4114 死亡保険金</a> / <a class="gov" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4103.htm" target="_blank" rel="noopener">No.4103 相続時精算課税</a> / <a class="gov" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4508.htm" target="_blank" rel="noopener">No.4508 住宅取得等資金の非課税</a> / <a class="gov" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4510.htm" target="_blank" rel="noopener">No.4510 教育資金の一括贈与</a> / <a class="gov" href="https://www.rosenka.nta.go.jp/" target="_blank" rel="noopener">路線価図・評価倍率表</a></p>
     </div>
   </div>
 </section>
@@ -997,7 +1017,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--gold-soft);outline-off
 <footer class="foot">
   <div class="wrap">
     <p class="foot-brand">相続設計ガイド</p>
-    <p class="foot-disc">本ページは一般的な情報の整理であり、個別の税務・法律判断の代わりにはなりません。税制・制度は改正されます。金額・制度は国税庁タックスアンサー(令和8年4月1日現在法令等)に基づき、2026年11月時点で整理しています。最終判断は、税理士・弁護士・司法書士・ファイナンシャルプランナーなど専門家への相談のうえお願いいたします。</p>
+    <p class="foot-disc">本ページは一般的な情報の整理であり、個別の税務・法律判断の代わりにはなりません。税制・制度は改正されます。金額・制度は国税庁タックスアンサー(令和8年4月1日現在法令等)に基づき、2026年11月時点で整理しています。最終判断は、税理士・弁護士・司法書士・ファイナンシャルプランナーなど専門家への相談のうえお願いいたします。<br><b>公的機関:</b><a class="gov" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/index.htm" target="_blank" rel="noopener">国税庁 タックスアンサー(相続税)</a> / <a class="gov" href="https://www.keisan.nta.go.jp/sozoku/yohihantei/top" target="_blank" rel="noopener">相続税の申告要否判定コーナー</a> / <a class="gov" href="https://www.rosenka.nta.go.jp/" target="_blank" rel="noopener">路線価図・評価倍率表(国税庁)</a> / <a class="gov" href="https://www.moj.go.jp/MINJI/minji05_00565.html" target="_blank" rel="noopener">相続登記の申請義務化Q&A(法務省)</a></p>
     <p class="foot-meta">SOUZOKU SEKKEI GUIDE — もめる前に設計する。</p>
   </div>
 </footer>

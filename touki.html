@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>相続登記の手順 | 相続設計ガイド</title>
+<meta name="description" content="2024年から義務化された相続登記を、自分で進めるための6ステップ。必要書類チェックリスト、登録免許税の計算、費用の目安、Q&Aをまとめました。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2b26;--ink-soft:#4a5a52;
+  --paper:#f6f2e9;--paper-2:#efe9da;
+  --line:#d9cfba;--line-dark:#c8bda4;
+  --verd:#0f3b33;--verd-deep:#0a2c26;--verd-soft:#1c5248;
+  --shu:#c9452b;--shu-deep:#a83a24;
+  --gold:#a9822d;--gold-soft:#c9a85c;
+  --paper-on-dark:#f2ecdd;
+  --font-display:"Shippori Mincho B1",serif;
+  --font-body:"Zen Kaku Gothic New",sans-serif;
+  --font-mono:"IBM Plex Mono",monospace;
+  --w:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+::selection{background:var(--gold-soft);color:var(--ink)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--font-mono)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--verd-deep);color:var(--paper-on-dark);border-bottom:1px solid rgba(242,236,221,.14)}
+.nav-in{max-width:var(--w);margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{font-family:var(--font-display);font-weight:700;font-size:1.02rem;letter-spacing:.14em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.nav-brand::before{content:"";width:9px;height:9px;background:var(--shu);border-radius:50%;flex:none}
+.nav-links{display:flex;gap:6px;list-style:none;align-items:center}
+.nav-links a{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-decoration:none;padding:6px 11px;border-radius:2px;opacity:.82;transition:.2s}
+.nav-links a:hover{opacity:1;background:rgba(242,236,221,.09)}
+.nav-links a.top{border:1px solid rgba(242,236,221,.35)}
+@media (max-width:760px){.nav-links li.hide-m{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(1100px 500px at 82% -10%,rgba(201,168,92,.13),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(28,82,72,.55),transparent 60%),var(--verd);color:var(--paper-on-dark);padding:88px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:64px}
+.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.28em;color:var(--gold-soft);display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.eyebrow::after{content:"";flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.44;letter-spacing:.03em;margin-bottom:26px}
+.hero h1 .shu{color:var(--shu)}
+.hero-lead{font-size:.98rem;line-height:2.15;color:rgba(242,236,221,.86);max-width:34em;margin-bottom:36px}
+.hero-lead b{color:var(--paper-on-dark)}
+.hero-cta{display:inline-flex;align-items:center;gap:12px;text-decoration:none;border:1px solid rgba(242,236,221,.35);padding:13px 26px;border-radius:2px;font-size:.86rem;letter-spacing:.1em;transition:.25s}
+.hero-cta:hover{background:var(--paper-on-dark);color:var(--verd)}
+.hero-cta svg{width:14px;height:14px}
+.hero-fig svg{width:100%;height:auto}
+.hero-fig figcaption{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;color:rgba(242,236,221,.55);margin-top:14px;text-align:right}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.6,0,.3,1) forwards}
+.d2{animation-delay:.5s}
+.fade-late{opacity:0;animation:fadein .8s ease forwards;animation-delay:1.4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.stats{border-top:1px solid rgba(242,236,221,.16);display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:30px 34px 34px;border-left:1px solid rgba(242,236,221,.16)}
+.stat:first-child{border-left:none}
+.stat-num{font-family:var(--font-mono);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--gold-soft);letter-spacing:.02em;line-height:1.3}
+.stat-label{font-size:.78rem;color:rgba(242,236,221,.68);margin-top:8px;line-height:1.7}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}.hero-fig{max-width:480px}}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.stat{border-left:none;border-top:1px solid rgba(242,236,221,.16)}.stat:first-child{border-top:none}}
+
+/* sections */
+.sec{padding:96px 0}
+.sec-2{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start;margin-bottom:64px}
+.rail{writing-mode:vertical-rl;display:flex;align-items:center;gap:16px;padding-top:4px}
+.rail-num{font-family:var(--font-mono);font-size:.72rem;font-weight:600;color:var(--shu);letter-spacing:.2em}
+.rail-t{font-family:var(--font-display);font-weight:700;font-size:1.08rem;letter-spacing:.42em}
+.sec-t{font-family:var(--font-display);font-weight:700;font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.5;letter-spacing:.04em;margin-bottom:20px}
+.sec-lead{color:var(--ink-soft);max-width:44em;font-size:.95rem}
+@media (max-width:760px){.sec{padding:72px 0}.sec-head{grid-template-columns:1fr;gap:18px}.rail{writing-mode:horizontal-tb;flex-direction:row}.rail-t{letter-spacing:.3em}}
+.sub{margin-top:72px}
+.sub:first-of-type{margin-top:0}
+.sub-t{display:flex;align-items:baseline;gap:14px;font-family:var(--font-display);font-weight:700;font-size:1.22rem;letter-spacing:.06em;margin-bottom:26px}
+.sub-t .tick{width:10px;height:10px;background:var(--shu);border-radius:50%;flex:none;align-self:center}
+.sub-t small{font-family:var(--font-mono);font-weight:400;font-size:.68rem;letter-spacing:.18em;color:var(--gold)}
+.note{font-size:.8rem;color:var(--ink-soft);line-height:1.9;padding:14px 18px;background:rgba(169,130,45,.08);border-left:2px solid var(--gold);border-radius:0 2px 2px 0;margin-top:22px}
+.note b{color:var(--ink)}
+a.gov{color:inherit;text-decoration:none;border-bottom:1px solid var(--gold);transition:.2s}
+a.gov::after{content:"↗";font-size:.72em;margin-left:3px;color:var(--gold);vertical-align:.12em}
+a.gov:hover{color:var(--shu);border-bottom-color:var(--shu)}
+.foot-disc a.gov{color:var(--paper-on-dark);border-bottom-color:rgba(242,236,221,.4)}
+.foot-disc a.gov::after{color:var(--gold-soft)}
+
+/* steps */
+.steps{display:grid;gap:18px;counter-reset:step}
+.step{position:relative;border:1px solid var(--line);border-radius:2px;background:#fff8;padding:26px 28px 24px 96px;transition:transform .25s,box-shadow .25s}
+.step::before{counter-increment:step;content:"0" counter(step);position:absolute;left:28px;top:24px;font-family:var(--font-mono);font-weight:600;font-size:1.5rem;color:var(--shu)}
+.step::after{content:"";position:absolute;left:28px;top:62px;width:34px;height:2px;background:var(--line-dark)}
+.step:hover{transform:translateY(-3px);box-shadow:0 12px 26px -16px rgba(28,43,38,.38)}
+.step h3{font-family:var(--font-display);font-weight:700;font-size:1.08rem;letter-spacing:.05em;margin-bottom:10px}
+.step p{font-size:.85rem;line-height:1.95;color:var(--ink-soft)}
+.step p b{color:var(--ink)}
+.step .meta{margin-top:12px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;color:var(--gold);display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:640px){.step{padding:22px 20px 20px 78px}.step::before{left:20px}}
+
+/* checklist */
+.cl-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.cl-progress{font-family:var(--font-mono);font-size:.8rem;color:var(--verd)}
+.cl-progress b{color:var(--shu);font-size:1.05rem}
+.cl-bar{height:4px;background:var(--line);border-radius:2px;margin-bottom:30px;overflow:hidden}
+.cl-bar i{display:block;height:100%;width:0;background:var(--shu);transition:width .4s ease}
+.cl-groups{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.cl-groups{grid-template-columns:1fr}}
+.cl-group{border:1px solid var(--line);border-radius:2px;background:var(--paper);padding:22px 24px}
+.cl-group-t{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;color:var(--gold);margin-bottom:14px}
+.cl-item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line-dark)}
+.cl-item:first-of-type{border-top:none}
+.cl-item input{appearance:none;width:18px;height:18px;border:1.5px solid var(--verd-soft);border-radius:2px;cursor:pointer;flex:none;margin-top:4px;position:relative;background:#fff8;transition:.15s}
+.cl-item input:checked{background:var(--verd);border-color:var(--verd)}
+.cl-item input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.cl-item input:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+.cl-item span{font-size:.84rem;line-height:1.75}
+.cl-item span small{display:block;font-size:.72rem;color:var(--ink-soft)}
+.cl-item input:checked+span{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--line-dark)}
+.cl-reset{margin-top:22px;appearance:none;border:1px solid var(--line-dark);background:transparent;color:var(--ink-soft);font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;padding:9px 18px;border-radius:2px;cursor:pointer;transition:.2s}
+.cl-reset:hover{border-color:var(--shu);color:var(--shu)}
+
+/* calc */
+.calc{background:var(--verd);color:var(--paper-on-dark);border-radius:2px;padding:44px 46px;position:relative;overflow:hidden}
+.calc::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:1px solid rgba(201,168,92,.25);border-radius:50%;pointer-events:none}
+.calc-t{font-family:var(--font-display);font-weight:700;font-size:1.18rem;letter-spacing:.06em;margin-bottom:6px}
+.calc-cap{font-size:.78rem;color:rgba(242,236,221,.7);margin-bottom:30px}
+.calc-label{display:flex;justify-content:space-between;align-items:baseline;font-size:.84rem;letter-spacing:.06em;margin-bottom:10px}
+.calc-label output{font-family:var(--font-mono);font-weight:600;font-size:1.5rem;color:var(--gold-soft)}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--shu) var(--fill,40%),rgba(242,236,221,.25) var(--fill,40%));cursor:pointer;margin:6px 0 34px}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--paper-on-dark);border:6px solid var(--shu)}
+input[type="range"]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--paper-on-dark);border:6px solid var(--shu)}
+input[type="range"]:focus-visible{outline:2px solid var(--gold-soft);outline-offset:6px}
+.calc-rows{display:grid}
+.calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid rgba(242,236,221,.18);flex-wrap:wrap}
+.calc-row:last-child{border-bottom:1px solid rgba(242,236,221,.18)}
+.calc-row .cr-l{font-size:.85rem;letter-spacing:.04em}
+.calc-row .cr-l small{display:block;font-size:.68rem;color:rgba(242,236,221,.6);margin-top:2px}
+.calc-row .cr-v{font-family:var(--font-mono);font-weight:600;font-size:clamp(1.15rem,2.4vw,1.55rem);color:var(--gold-soft);white-space:nowrap}
+.calc-row.hl .cr-v{color:#e8d9a0}
+@media (max-width:640px){.calc{padding:32px 24px}}
+
+/* costs table */
+.cmp{width:100%;border-collapse:collapse;margin-top:8px;font-size:.82rem}
+.cmp th,.cmp td{border:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top;line-height:1.8}
+.cmp thead th{background:var(--verd);color:var(--paper-on-dark);font-weight:500;font-size:.76rem;letter-spacing:.1em}
+.cmp tbody th{background:var(--paper-2);font-family:var(--font-display);font-weight:700;white-space:nowrap;font-size:.88rem}
+.cmp td{color:var(--ink-soft)}
+.cmp td b{color:var(--ink)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* qa */
+.qa{display:grid;gap:14px;max-width:820px}
+.qa details{border:1px solid var(--line);border-radius:2px;background:var(--paper);overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:20px 24px;font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.04em;transition:background .2s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"Q";font-family:var(--font-mono);font-weight:600;color:var(--shu);flex:none}
+.qa summary::after{content:"+";margin-left:auto;font-family:var(--font-mono);color:var(--ink-soft);transition:transform .2s;flex:none}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa summary:hover{background:rgba(15,59,51,.05)}
+.qa .qa-a{padding:0 24px 22px 62px;font-size:.86rem;line-height:2;color:var(--ink-soft)}
+.qa .qa-a b{color:var(--ink)}
+@media (max-width:640px){.qa .qa-a{padding-left:24px}}
+
+/* back band */
+.consult{margin-top:64px;border:1.5px solid var(--verd);border-radius:2px;background:var(--paper);padding:30px 34px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.consult-t{font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:.06em;flex:none}
+.consult-t::after{content:"";display:block;width:34px;height:3px;background:var(--shu);margin-top:10px}
+.consult .back{margin-left:auto;display:inline-flex;align-items:center;gap:12px;text-decoration:none;border:1px solid var(--verd);color:var(--verd);padding:12px 24px;border-radius:2px;font-size:.84rem;letter-spacing:.08em;transition:.25s}
+.consult .back:hover{background:var(--verd);color:var(--paper-on-dark)}
+@media (max-width:640px){.consult .back{margin-left:0}}
+
+/* foot */
+.foot{background:var(--verd-deep);color:rgba(242,236,221,.72);padding:64px 0 40px}
+.foot-brand{font-family:var(--font-display);font-weight:700;color:var(--paper-on-dark);font-size:1.1rem;letter-spacing:.12em;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.foot-brand::before{content:"";width:9px;height:9px;background:var(--shu);border-radius:50%}
+.foot-disc{font-size:.76rem;line-height:2;max-width:46em;border-top:1px solid rgba(242,236,221,.16);padding-top:22px}
+.foot-meta{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.16em;margin-top:26px;color:rgba(242,236,221,.45)}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="目次">
+  <div class="nav-in">
+    <a class="nav-brand" href="index.html">相続設計ガイド</a>
+    <ul class="nav-links">
+      <li><a href="#steps">手順</a></li>
+      <li class="hide-m"><a href="#docs">書類</a></li>
+      <li class="hide-m"><a href="#cost">費用</a></li>
+      <li class="hide-m"><a href="#qa">Q&A</a></li>
+      <li><a class="top" href="index.html">← トップ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">相続登記ガイド — 法務局の手続きを自分で進める</p>
+        <h1>相続登記を、<br><span class="shu">期限までに</span>確実に済ませる。</h1>
+        <p class="hero-lead">2024年4月から相続登記は<b>義務</b>です。不動産を相続したと知った日から<b>3年以内</b>に申請しなければ、過料(10万円以下)の対象になります。六つのステップと必要書類、費用の目安を、申請できる形にまで落し込んでまとめました。</p>
+        <a class="hero-cta" href="#steps">全体の流れ(6ステップ)から見る
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <figure class="hero-fig" aria-label="名義変更の流れ:故人名義の不動産を法務局へ申請し相続人名義に変える">
+        <svg viewBox="0 0 560 300" fill="none" role="img">
+          <g class="fade-late">
+            <rect x="30" y="70" width="140" height="60" rx="2" stroke="#c9a85c" stroke-width="1.4"/>
+            <text x="100" y="95" text-anchor="middle" fill="#f2ecdd" font-size="13" font-family="Shippori Mincho B1,serif" font-weight="700">実家・土地</text>
+            <text x="100" y="116" text-anchor="middle" fill="rgba(242,236,221,.6)" font-size="10" font-family="IBM Plex Mono,monospace" letter-spacing="1">故人名義のまま</text>
+            <text x="30" y="56" fill="#c9a85c" font-size="10" font-family="IBM Plex Mono,monospace" letter-spacing="2">BEFORE / 現状</text>
+          </g>
+          <path class="draw" pathLength="1" d="M170 100 C 230 60, 280 60, 330 96" stroke="#f2ecdd" stroke-width="1.6"/>
+          <path class="draw d2" pathLength="1" d="M330 140 C 280 176, 230 176, 174 140" stroke="#c9a85c" stroke-width="1.6" stroke-dasharray="5 6"/>
+          <g class="fade-late">
+            <circle cx="330" cy="100" r="5" fill="#c9452b"/>
+            <text x="352" y="70" fill="#e0684e" font-size="12" font-family="IBM Plex Mono,monospace" letter-spacing="1">申請 — 3年以内</text>
+            <rect x="330" y="88" width="130" height="52" rx="2" stroke="#f2ecdd" stroke-width="1.4"/>
+            <text x="395" y="110" text-anchor="middle" fill="#f2ecdd" font-size="13" font-family="Shippori Mincho B1,serif" font-weight="700">法務局</text>
+            <text x="395" y="128" text-anchor="middle" fill="rgba(242,236,221,.6)" font-size="10" font-family="IBM Plex Mono,monospace" letter-spacing="1">REGISTRY</text>
+          </g>
+          <g class="fade-late">
+            <text x="216" y="204" fill="#c9a85c" font-size="11" font-family="IBM Plex Mono,monospace" letter-spacing="1">完了 — 新名義で登記</text>
+            <rect x="100" y="216" width="140" height="52" rx="2" stroke="#c9a85c" stroke-width="1.6"/>
+            <text x="170" y="238" text-anchor="middle" fill="#f2ecdd" font-size="13" font-family="Shippori Mincho B1,serif" font-weight="700">相続人名義</text>
+            <text x="170" y="257" text-anchor="middle" fill="rgba(242,236,221,.6)" font-size="10" font-family="IBM Plex Mono,monospace" letter-spacing="1">売却・担保が可能に</text>
+            <text x="30" y="292" fill="rgba(242,236,221,.55)" font-size="10" font-family="IBM Plex Mono,monospace" letter-spacing="2">AFTER / 登記完了</text>
+          </g>
+        </svg>
+        <figcaption>FIG.1 — 名義を“次の人へ”変える手続き。それが相続登記</figcaption>
+      </figure>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <p class="stat-num">3年以内</p>
+        <p class="stat-label">申請義務の期限(相続・遺贈で取得したと知った日から)。<br>2024/4/1以前に取得した未登記分は2027/3/31まで。</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">0.4%</p>
+        <p class="stat-label">登録免許税の税率(不動産の固定資産税評価額×)。<br>評価額10万円以下の登記は非課税。</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">10万円以下</p>
+        <p class="stat-label">正当な理由なく申請を怠った場合の過料。<br>放置は過料だけではなく、売却・担保もできなくなる。</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============================== 01 手順 ============================== -->
+<section class="sec" id="steps">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rail" aria-hidden="true"><span class="rail-num">01</span><span class="rail-t">手順</span></div>
+      <div>
+        <h2 class="sec-t">全体の流れは、この六つのステップ</h2>
+        <p class="sec-lead">順番に沿って進めれば、司法書士に任せた場合と同じゴールに自分で辿り着けます。いちばん重いのは「①戸籍収集」と「③遺産分割協議」です。</p>
+      </div>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <h3>相続人を確定する(戸籍収集)</h3>
+        <p>亡くなった方の<b>出生から死亡までの連続した戸籍</b>(戸籍・除籍・改製原戸籍)を取り寄せ、そこから相続人を特定します。この段階で知らない相続人(認知の子供など)が見つかることがあり、登記を後からやり直す原因になります。<b>相続関係説明図</b>を法務局の様式で作って添付すると、戸籍の返却が早くなり次の相続にも使えます。</p>
+        <p class="meta"><span>費用:1通450円(除籍・原戸籍は750円)</span><span>期間:1〜2ヶ月が目安</span></p>
+      </article>
+      <article class="step reveal">
+        <h3>不動産を調査する</h3>
+        <p>法務局で<b>登記事項証明書</b>を取得し、現在の名義・地番・家屋番号・共有持分を確認します(オンライン請求も可能)。あわせて市区町村で<b>固定資産税評価証明書</b>と<b>名寄帳</b>を取れば、相続対象の不動産全体が把握できます。なお、<b>所有不動産記録証明制度</b>(2026年2月〜)を使えば、亡くなった方が登記上の所有者になっている不動産を一覧で証明してもらえます(<a class="gov" href="https://www.moj.go.jp/MINJI/minji05_00740.html" target="_blank" rel="noopener">法務省の案内</a>)。</p>
+        <p class="meta"><span>登記事項証明書:600円(オンライン請求490円)</span></p>
+      </article>
+      <article class="step reveal">
+        <h3>遺産分割協議をする</h3>
+        <p>不動産を<b>誰が取得するか</b>を相続人全員で決めます。決まったら<b>遺産分割協議書</b>に地番・家屋番号・面積を登記どおり正確に記載し、相続人全員が<b>実印</b>を押して<b>印鑑証明書</b>を添えます。協議がまとまらない場合は、法定相続分どおりの<b>共有</b>で登記する方法もあります(後の売却が面倒になるので先送りにしないこと)。<b>注意:</b>遺産分割が成立したら、<b>成立した日から3年以内</b>にその内容の登記を申請する義務が別に発生します(基本的義務は相続人申告登記で履行できますが、この追加的義務は履行できません)。</p>
+        <p class="meta"><span>必要:相続人全員の実印+印鑑証明書(300円)</span></p>
+      </article>
+      <article class="step reveal">
+        <h3>申請書を作成する</h3>
+        <p>法務局のwebサイトの様式で<b>登記申請書</b>を作ります。登録免許税は<b>固定資産税評価額×0.4%</b>(評価額10万円以下は非課税)で、収入印紙を申請書に貼って納付します。→ <a href="#cost">§03 費用</a>の計算機で金額を確認できます。</p>
+        <p class="meta"><span>様式:法務局webサイト「登記申請書の様式」</span></p>
+      </article>
+      <article class="step reveal">
+        <h3>法務局へ申請する</h3>
+        <p>不動産の所在地を管轄する<b>法務局</b>に、申請書+添付書類一式を提出します。<b>窓口</b>、<b>郵送(書留)</b>、<b>オンライン</b>の三つの方法があり、オンラインは<a class="gov" href="https://www.touki-kyodan.or.jp/" target="_blank" rel="noopener">登記・供託オンライン申請システム</a>(マイナンバーカードの電子証明書が必要)で窓口に行かずに済みます。手続きの全体像は<a class="gov" href="https://www.moj.go.jp/MINJI/minji05_00590.html" target="_blank" rel="noopener">法務省の相続登記特設ページ</a>と<a class="gov" href="https://www.moj.go.jp/MINJI/minji05_00565.html" target="_blank" rel="noopener">義務化Q&A</a>で必ず最新情報を確認してください。</p>
+        <p class="meta"><span>管轄:不動産所在地の法務局・支局</span></p>
+      </article>
+      <article class="step reveal">
+        <h3>登記完了を確認する</h3>
+        <p>審査は1〜2週間〜1ヶ月ほど。完了すると<b>登記識別情報</b>(パスワード状の文字列。紛失に注意)を受け取り、あらためて<b>登記事項証明書</b>を取得して相続人名義に変わったことを確認します。余った収入印紙は還付申請が可能です。</p>
+        <p class="meta"><span>全体期間:1〜3ヶ月が目安</span></p>
+      </article>
+    </div>
+    <p class="note"><b>並行して進めること:</b>相続税の申告期限は死亡から10ヶ月。登記を待つと間に合わないことがあるため、<b>戸籍収集と遺産分割協議は税申告と共通の作業</b>です。初回に必ずやるべきことは<a href="index.html#basic">トップページ第01章の10ヶ月カウントダウン</a>を参照。</p>
+  </div>
+</section>
+
+<!-- ============================== 02 書類 ============================== -->
+<section class="sec sec-2" id="docs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rail" aria-hidden="true"><span class="rail-num">02</span><span class="rail-t">書類</span></div>
+      <div>
+        <h2 class="sec-t">必要書類チェックリスト</h2>
+        <p class="sec-lead">進めた項目にチェックが付きます(このブラウザに保存されます)。申請は、ここに挙げたものがほぼ全部です。</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="cl-head">
+        <span class="cl-progress"><b id="cl-done">0</b> / <span id="cl-total">12</span> 項目 完了</span>
+        <button class="cl-reset" type="button" id="cl-reset">チェックをリセット</button>
+      </div>
+      <div class="cl-bar" aria-hidden="true"><i id="cl-bar"></i></div>
+      <div class="cl-groups">
+        <div class="cl-group">
+          <p class="cl-group-t">GROUP A / 亡くなった方について</p>
+          <label class="cl-item"><input type="checkbox"><span>出生から死亡までの連続した戸籍<small>戸籍・除籍・改製原戸籍。本籍地の市区町村へ請求</small></span></label>
+          <label class="cl-item"><input type="checkbox"><span>住民票の除票(または戸籍の附票)<small>死亡時の住所の確認。市区町村へ</small></span></label>
+        </div>
+        <div class="cl-group">
+          <p class="cl-group-t">GROUP B / 相続人について</p>
+          <label class="cl-item"><input type="checkbox"><span>相続人全員の現在の戸籍(全部事項証明書)<small>協議の日以降に発行されたもの</small></span></label>
+          <label class="cl-item"><input type="checkbox"><span>相続人全員の住民票(マイナンバー表記なし)<small>登記を受ける人のみ。マイナンバー利用で省略可</small></span></label>
+          <label class="cl-item"><input type="checkbox"><span>印鑑証明書(実印のもの)<small>遺産分割協議で不動産を取得する人全員分</small></span></label>
+          <label class="cl-item"><input type="checkbox"><span>遺産分割協議書<small>地番・家屋番号・面積を登記どおりに。全員実印</small></span></label>
+          <label class="cl-item"><input type="checkbox"><span>相続関係説明図(推奨)<small>法務局の様式。提出すれば戸籍の還付が早い</small></span></label>
+        </div>
+        <div class="cl-group">
+          <p class="cl-group-t">GROUP C / 不動産について</p>
+          <label class="cl-item"><input type="checkbox"><span>登記事項証明書<small>法務局で取得。地番・家屋番号・現名義の確認</small></span></label>
+          <label class="cl-item"><input type="checkbox"><span>固定資産税評価証明書<small>評価額の確認。市区町村で取得(登録免許税の計算に使用)</small></span></label>
+        </div>
+        <div class="cl-group">
+          <p class="cl-group-t">GROUP D / 申請書まわり</p>
+          <label class="cl-item"><input type="checkbox"><span>登記申請書<small>法務局webサイトの様式。土地と建物で1部</small></span></label>
+          <label class="cl-item"><input type="checkbox"><span>登録免許税の収入印紙<small>評価額×0.4%。郵便局で購入</small></span></label>
+          <label class="cl-item"><input type="checkbox"><span>申請書類一式の整理と提出方法の確認<small>窓口・郵送(書留)・オンライン(マイナンバーカード)</small></span></label>
+        </div>
+      </div>
+      <p class="note"><b>省略できるもの:</b>相続人が複数いる場合、<b>マイナンバー(個人番号)を申請書に記載</b>すれば相続人の住民票は不要になります。また、法務局に<b>相続関係情報の提供</b>(前回の相続の戸籍一式が法務局にある場合)を求めると、戸籍の一部を再取得せずに済むことがあります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 費用 ============================== -->
+<section class="sec" id="cost">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rail" aria-hidden="true"><span class="rail-num">03</span><span class="rail-t">費用</span></div>
+      <div>
+        <h2 class="sec-t">費用は「登録免許税」がほぼすべて</h2>
+        <p class="sec-lead">自分で申請すれば、実費は登録免許税と戸籍などの取得費用だけ。司法書士に依頼する場合は報酬が加わります。</p>
+      </div>
+    </div>
+    <div class="sub reveal">
+      <h3 class="sub-t"><span class="tick" aria-hidden="true"></span>登録免許税を計算 — 評価額×0.4%</h3>
+      <div class="calc">
+        <p class="calc-t">登録免許税シミュレーター</p>
+        <p class="calc-cap">固定資産税評価証明書の評価額を入れると、納付すべき税額が分かります。</p>
+        <div class="calc-label">
+          <label for="value">不動産の固定資産税評価額(土地と建物の合計)</label>
+          <output for="value" id="value-out">3,000万円</output>
+        </div>
+        <input type="range" id="value" min="100" max="20000" step="100" value="3000">
+        <div class="calc-rows">
+          <div class="calc-row hl">
+            <span class="cr-l">登録免許税<small id="tax-f">= 3,000万円 × 0.4%(1,000円未満切上げ)</small></span>
+            <span class="cr-v" id="tax-val">120,000円</span>
+          </div>
+          <div class="calc-row">
+            <span class="cr-l">収入印紙での納付<small>郵便局で購入し申請書に貼付。余剰分は還付申請可</small></span>
+            <span class="cr-v">同額</span>
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>非課税・免税のライン:</b>評価額の合計が<b>10万円以下</b>の不動産の登記は登録免許税がかかりません。さらに、<b>令和9年3月31日まで</b>は次の土地の相続登記が<b>免税</b>になります(<a class="gov" href="https://houmukyoku.moj.go.jp/homu/page7_000017.html" target="_blank" rel="noopener">法務局の案内</a>):①相続登記をせずに亡くなった場合の相続登記(前相続からの所有権移転を含む)、②不動産の価額が<b>100万円以下</b>の土地。評価額はあくまで固定資産税評価証明書の金額(市場価格ではありません)。</p>
+    </div>
+    <div class="sub reveal">
+      <h3 class="sub-t"><span class="tick" aria-hidden="true"></span>費用の全体像</h3>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead><tr><th scope="col">項目</th><th scope="col">金額の目安</th><th scope="col">備考</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">登録免許税</th><td><b>評価額×0.4%</b>(10万円以下は非課税)</td><td>必須。収入印紙で納付</td></tr>
+            <tr><th scope="row">戸籍などの取得費</th><td>3,000円〜1万円程度</td><td>通数や本籍地の数で変動</td></tr>
+            <tr><th scope="row">登記事項証明書・評価証明書</th><td>600円+300円程度</td><td>自治体により差あり</td></tr>
+            <tr><th scope="row">司法書士報酬(依頼する場合)</th><td><b>5万〜15万円程度</b></td><td>相続人調査・協議書作成込みなら10万〜20万円も。自分申請なら不要</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 04 Q&A ============================== -->
+<section class="sec sec-2" id="qa">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rail" aria-hidden="true"><span class="rail-num">04</span><span class="rail-t">質問</span></div>
+      <div>
+        <h2 class="sec-t">よくある疑問に、はっきり答える</h2>
+        <p class="sec-lead">申請をためらうとき、実際に聞かれる質問ばかりを集めました。</p>
+      </div>
+    </div>
+    <div class="qa reveal">
+      <details>
+        <summary>自分で申請できる?やっぱり専門家の方がいい?</summary>
+        <div class="qa-a">できます。相続登記は<b>本人申請が認められている</b>手続きで、このページの手順どおり進めれば申請自体は可能です。実務の山は<b>戸籍収集と遺産分割協議書づくり</b>。相続人が遠方・多数、不動産が共有だ、という場合は司法書士への依頼(5万〜15万円程度)が時間の節約になります。</div>
+      </details>
+      <details>
+        <summary>相続放棄したら登記も不要になる?</summary>
+        <div class="qa-a">なります。相続放棄が受理された人は<b>最初から相続人でなかった</b>ものとして扱われるため、登記義務も申請書上の相続人から外れます。ただし放棄は<b>死亡を知った日から3ヶ月以内</b>に家庭裁判所への申述が必要です(<a class="gov" href="https://www.courts.go.jp/" target="_blank" rel="noopener">裁判所の案内</a>)。登記の3年より先に切れる点に注意。</div>
+      </details>
+      <details>
+        <summary>放置したままだと、具体的に何がまずい?</summary>
+        <div class="qa-a">三つあります。<b>①過料</b>(正当な理由なく3年以内に申請しないと10万円以下。催告のうえ裁判所へ通知されます)。②不動産が<b>売却・担保・建て替えのすべてに使えない</b>。③相続人が増えた世代に渡るほど、必要な戸籍と関係者の調整が<b>指数関数的に増える</b>。2024/4/1以前に取得した未登記分も、<b>2027年3月31日まで</b>が申請期限です。詳しくは<a class="gov" href="https://www.moj.go.jp/MINJI/minji05_00599.html" target="_blank" rel="noopener">法務省「相続登記の申請義務化について」</a>を。</div>
+      </details>
+      <details>
+        <summary>話し合いがまだの間にも、とりあえず義務を果たす方法はある?</summary>
+        <div class="qa-a">あります。<b>相続人申告登記</b>という簡易な登記で、「自分が相続人であること」と「亡くなった方の不動産を(法定相続分で)取得した旨」を申告すれば、<b>基本的義務は履行したものとみなされます</b>(<a class="gov" href="https://www.moj.go.jp/MINJI/minji05_00602.html" target="_blank" rel="noopener">法務省「相続人申告登記について」</a>)。ただし、あとで遺産分割が成立したら<b>成立日から3年以内</b>に本登記(所有権移転登記)が別途必要です。</div>
+      </details>
+      <details>
+        <summary>遺言書があれば協議は不要?</summary>
+        <div class="qa-a">原則不要です。遺言で不動産を取得する人は、他の相続人の実印・協議書なしで登記できます(遺言書の種類によって検認や必要書類は変わります)。それでも<b>3年以内の申請義務は同じ</b>です。</div>
+      </details>
+      <details>
+        <summary>オンライン申請は難しい?</summary>
+        <div class="qa-a">「登記・供託オンライン申請システム」から申請できます。<b>マイナンバーカードの署名用電子証明書</b>とICカードリーダ(またはスマホのマイナンバーカード読取)が必要。窓口に行かず提出でき、登録免許税も電子納付できます。最初の1件は法務局の案内動画を流して進めるのが確実です。</div>
+      </details>
+      <details>
+        <summary>不動産の評価額が分からない。どこで調べる?</summary>
+        <div class="qa-a">市区町村の<b>固定資産税評価証明書</b>で取得できます(相続人であることを示す書類が必要な自治体あり)。毎年送られてくる<b>固定資産税の納税通知書</b>の評価額欄でも概ね把握できます。申請には証明書が原則必要なので、取り寄せておきます。</div>
+      </details>
+    </div>
+    <div class="consult reveal">
+      <p class="consult-t">困ったら、相続全体の流れへ戻る</p>
+      <p style="font-size:.84rem;color:var(--ink-soft);max-width:26em">登記は相続手続きの一部です。10ヶ月のカウントダウンや三本柱の備えは、トップページで整理しています。</p>
+      <a class="back" href="index.html">相続設計ガイド トップへ
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M14 8H2M6.5 3.5 2 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-brand">相続設計ガイド — 相続登記の手順</p>
+    <p class="foot-disc">本ページは一般的な情報の整理であり、個別の登記・税務・法律判断の代わりにはなりません。手続きの詳細は法務局(「相続登記の申請のしかた」)で必ず最新情報をご確認ください。内容は2026年11月時点の一般論に基づきます。最終判断は、司法書士(登記)・税理士(申告)・弁護士(争い)への相談のうえお願いいたします。<br><b>公的機関:</b><a class="gov" href="https://www.moj.go.jp/MINJI/minji05_00599.html" target="_blank" rel="noopener">相続登記の申請義務化について(法務省)</a> / <a class="gov" href="https://www.moj.go.jp/MINJI/minji05_00565.html" target="_blank" rel="noopener">義務化Q&A(法務省)</a> / <a class="gov" href="https://www.moj.go.jp/MINJI/minji05_00602.html" target="_blank" rel="noopener">相続人申告登記(法務省)</a> / <a class="gov" href="https://www.touki-kyodan.or.jp/" target="_blank" rel="noopener">登記・供託オンライン申請システム</a> / <a class="gov" href="https://houmukyoku.moj.go.jp/homu/page7_000017.html" target="_blank" rel="noopener">登録免許税の免税措置(法務局)</a> / <a class="gov" href="https://www.courts.go.jp/" target="_blank" rel="noopener">裁判所(相続放棄)</a></p>
+    <p class="foot-meta">SOUZOKU SEKKEI GUIDE — もめる前に設計する。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  /* reveal */
+  var all=Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var done=false;
+  function showAll(){ if(done)return; done=true; all.forEach(function(el){ el.classList.add("on"); }); }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target);} });
+    },{threshold:.1,rootMargin:"0px 0px -4% 0px"});
+    all.forEach(function(el){ io.observe(el); });
+    setTimeout(showAll,6000);
+  }else{ showAll(); }
+
+  /* checklist (localStorage) */
+  var boxes=Array.prototype.slice.call(document.querySelectorAll(".cl-item input"));
+  var doneEl=document.getElementById("cl-done"), totalEl=document.getElementById("cl-total"),
+      barEl=document.getElementById("cl-bar"), resetBtn=document.getElementById("cl-reset");
+  totalEl.textContent=boxes.length;
+  var KEY="souzoku-touki-checklist";
+  function load(){
+    var saved=[];
+    try{ saved=JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ saved=[]; }
+    boxes.forEach(function(b,i){ b.checked=saved[i]===true; });
+  }
+  function updateCount(){
+    var n=boxes.filter(function(b){ return b.checked; }).length;
+    doneEl.textContent=n;
+    barEl.style.width=(boxes.length? (n/boxes.length)*100 : 0)+"%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change",function(){
+      try{ localStorage.setItem(KEY, JSON.stringify(boxes.map(function(x){ return x.checked; }))); }catch(e){}
+      updateCount();
+    });
+  });
+  resetBtn.addEventListener("click",function(){
+    boxes.forEach(function(b){ b.checked=false; });
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    updateCount();
+  });
+  load(); updateCount();
+
+  /* tax calculator — 登録免許税: 固定資産税評価額×0.4%(1,000円未満切上げ、評価額10万円以下は非課税) */
+  var slider=document.getElementById("value"), out=document.getElementById("value-out"),
+      taxVal=document.getElementById("tax-val"), taxF=document.getElementById("tax-f");
+  function manYen(man){ return man.toLocaleString("ja-JP")+"万円"; }
+  function update(){
+    var v=parseInt(slider.value,10);
+    out.textContent=manYen(v);
+    var tax=Math.max(0,Math.ceil(v*10000*0.004/1000)*1000);
+    taxVal.textContent=(v<=10)?"0円(非課税)":tax.toLocaleString("ja-JP")+"円";
+    taxF.textContent="= "+manYen(v)+" × 0.4%(1,000円未満切上げ)";
+    slider.style.setProperty("--fill",((v-100)/19900)*100+"%");
+  }
+  slider.addEventListener("input",update);
+  update();
+})();
+</script>
+</body>
+</html>
