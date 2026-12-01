@@ -368,8 +368,8 @@ input[type="range"]:focus-visible{outline:2px solid var(--gold-soft);outline-off
 .acard-age{font-family:var(--font-mono);font-weight:600;font-size:.78rem;letter-spacing:.18em;color:var(--gold);display:block;margin-bottom:14px}
 .acard h3{font-family:var(--font-display);font-weight:700;font-size:1.12rem;letter-spacing:.05em;margin-bottom:16px;line-height:1.55}
 .acard ul{list-style:none;display:grid;gap:10px}
-.acard li{font-size:.83rem;line-height:1.8;color:var(--ink-soft);display:flex;gap:10px}
-.acard li::before{content:"";width:6px;height:6px;background:var(--shu);border-radius:50%;flex:none;margin-top:.62em}
+.acard li{font-size:.83rem;line-height:1.8;color:var(--ink-soft);position:relative;padding-left:16px}
+.acard li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--shu);border-radius:50%}
 .acard li b{color:var(--ink)}
 @media (max-width:900px){.acts{grid-template-columns:1fr}}
 
